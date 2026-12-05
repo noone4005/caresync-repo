@@ -17,6 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "PostgreSqlV2Source",
+						"query": "SELECT table_schema, table_name\nFROM information_schema.tables\nWHERE table_schema = 'public'\nAND table_type = 'BASE TABLE';",
 						"queryTimeout": "02:00:00"
 					},
 					"dataset": {
