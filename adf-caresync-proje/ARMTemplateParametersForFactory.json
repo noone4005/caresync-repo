@@ -5,6 +5,9 @@
 		"factoryName": {
 			"value": "adf-caresync-proje"
 		},
+		"AzureDatabricks_LS_properties_typeProperties_existingClusterId": {
+			"value": "1202-092213-op4yz9gb"
+		},
 		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://keyvault-caresync-pro.vault.azure.net/"
 		},
