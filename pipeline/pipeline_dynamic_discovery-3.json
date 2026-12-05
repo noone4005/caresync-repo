@@ -64,7 +64,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@activity('Read -table-details').output.value",
+						"value": "@activity('Discover-source-tables').output.value",
 						"type": "Expression"
 					},
 					"isSequential": false,
