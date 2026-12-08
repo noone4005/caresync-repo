@@ -61,7 +61,7 @@
 				}
 			},
 			{
-				"name": "ForEach1",
+				"name": "ingest_all_tables",
 				"type": "ForEach",
 				"dependsOn": [
 					{
@@ -175,6 +175,23 @@
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
+							}
+						},
+						{
+							"name": "uptaded PL_Fail",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "inget-source-silver",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "inner PL-fail",
+								"errorCode": "500"
 							}
 						}
 					]
