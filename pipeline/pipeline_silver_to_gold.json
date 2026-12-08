@@ -209,6 +209,23 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "uptaded gold_PL_Fail",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "silver_to_gold",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "gold PL-fail",
+								"errorCode": "500"
+							}
 						}
 					]
 				}
