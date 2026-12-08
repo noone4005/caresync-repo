@@ -1,5 +1,5 @@
 {
-	"name": "pipeline_source_silver_main",
+	"name": "pipeline_source_to_silver_inner",
 	"properties": {
 		"activities": [
 			{

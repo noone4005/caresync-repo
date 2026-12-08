@@ -1,5 +1,5 @@
 {
-	"name": "pipeline_sql_blob",
+	"name": "pipeline_source_to_silver_main",
 	"properties": {
 		"activities": [
 			{
@@ -96,7 +96,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"pipeline": {
-									"referenceName": "pipeline_source_silver_main",
+									"referenceName": "pipeline_source_to_silver_inner",
 									"type": "PipelineReference"
 								},
 								"waitOnCompletion": true,
