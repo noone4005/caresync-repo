@@ -5,6 +5,10 @@
 			"email_recevier": {
 				"type": "string",
 				"value": "saikiran.realme05@gmail.com"
+			},
+			"env": {
+				"type": "string",
+				"value": "DEV"
 			}
 		},
 		"trustModeClaimForMi": {
