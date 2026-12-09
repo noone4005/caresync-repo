@@ -1,6 +1,12 @@
 {
 	"name": "adf-caresync-proje",
 	"properties": {
+		"globalParameters": {
+			"email_recevier": {
+				"type": "string",
+				"value": "saikiran.realme05@gmail.com"
+			}
+		},
 		"trustModeClaimForMi": {
 			"value": "Disabled",
 			"editable": true,
