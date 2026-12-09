@@ -1607,6 +1607,7 @@
 				"activities": [
 					{
 						"name": "read-source-tables-list",
+						"description": "its look up for the files in the source",
 						"type": "Lookup",
 						"dependsOn": [],
 						"policy": {
