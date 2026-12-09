@@ -1,0 +1,188 @@
+{
+	"name": "PL_send_emails",
+	"properties": {
+		"activities": [
+			{
+				"name": "prepare_email_body_header",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body_header",
+					"value": {
+						"value": "Hi Team,<br><br>\n\nPlease find below the execution summary of the CareSync\nData Engineering pipeline for the current processing cycle.<br><br>\n\nThe report provides table-level processing status and\nrecord counts across the Source-to-Silver and\nSilver-to-Gold layers.<br><br>",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "prepare_body_footer",
+				"description": "for any support reachout to the abc@gmail.com",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body_footer",
+					"value": {
+						"value": "<br><br>\nPlease review the execution summary and investigate\nany failed activities, if applicable.<br><br>\n\nRegards,<br>\nCareSync Data Engineering Team<br><br>\n\nThis is a system-generated notification.\nPlease do not reply to this email.",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "prepare_email_subject",
+				"description": "",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "check over all failed count",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "email_subject",
+					"value": {
+						"value": "@concat(\n    pipeline().globalParameters.env,\n    ' | CareSync Master Run | Daily Pipeline Execution Report | ',\n    if(\n        greater(activity('check over all failed count').output.firstRow.count,0),\n        'FAILED',\n        'SUCCESS'\n    ),\n    ' | ',\n    formatDateTime(utcNow(),'dd-MMM-yyyy')\n)",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "read all table status",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT * FROM ctrl.audit_log WHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_AzureSqlTable",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "check over all failed count",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT COUNT(*) AS count\nFROM ctrl.audit_log\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'\nAND status != 'SUCCESS';",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_AzureSqlTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "prepare_logic_app_body",
+				"description": "",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "prepare_email_subject",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "prepare_body_footer",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "prepare_email_body_header",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "read all table status",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "logic_app_body",
+					"value": {
+						"value": "{\n    \"EMAIL_RECEVIER\": \"@{pipeline().globalParameters.email_recevier}\",\n    \"SUBJECT\": \"@{variables('email_subject')}\",\n    \"BODY_HEADER\": \"@{variables('body_header')}\",\n    \"BODY_FOTTER\": \"@{variables('body_footer')}\",\n    \"STATUS_TABLE\": @{activity('read all table status').output.value}\n}",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"adf_run_id": {
+				"type": "string",
+				"defaultValue": "2b6bf218-f54a-422f-b3d1-7101db0760a7"
+			}
+		},
+		"variables": {
+			"body_header": {
+				"type": "String"
+			},
+			"email_subject": {
+				"type": "String"
+			},
+			"body_footer": {
+				"type": "String"
+			},
+			"logic_app_body": {
+				"type": "String"
+			}
+		},
+		"annotations": []
+	}
+}
