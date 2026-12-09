@@ -4,6 +4,7 @@
 		"activities": [
 			{
 				"name": "SOURCE_TO_SILVER_neon_postgres",
+				"description": "source is neon_postgres ",
 				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
@@ -27,6 +28,7 @@
 			},
 			{
 				"name": "SOURCE_TO_SILVER_ADLS_CSV",
+				"description": "source is adls_csv ",
 				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
