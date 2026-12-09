@@ -84,6 +84,35 @@
 						}
 					}
 				}
+			},
+			{
+				"name": "send _email",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SILVER_TO_GOLD",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_send_emails",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"adf_run_id": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						}
+					}
+				}
 			}
 		],
 		"annotations": []
