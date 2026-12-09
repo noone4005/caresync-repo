@@ -4,6 +4,7 @@
 		"activities": [
 			{
 				"name": "SOURCE_TO_SILVER_neon_postgres",
+				"description": "source is neon_postgres ",
 				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
@@ -27,6 +28,7 @@
 			},
 			{
 				"name": "SOURCE_TO_SILVER_ADLS_CSV",
+				"description": "source is adls_csv ",
 				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
@@ -72,6 +74,35 @@
 				"typeProperties": {
 					"pipeline": {
 						"referenceName": "pipeline_silver_to_gold",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"adf_run_id": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			{
+				"name": "send _email",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SILVER_TO_GOLD",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_send_emails",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true,
