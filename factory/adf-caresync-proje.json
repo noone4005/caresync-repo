@@ -9,6 +9,10 @@
 			"env": {
 				"type": "string",
 				"value": "DEV"
+			},
+			"logic_app_url": {
+				"type": "string",
+				"value": "https://prod-00.uksouth.logic.azure.com:443/workflows/4ac4f5f883ef4fb099c383194ab1dba6/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=h8eVT0Oe8GmaAjFOa5MupvYTdnTFX4aUS54Rhrl5owY"
 			}
 		},
 		"trustModeClaimForMi": {
